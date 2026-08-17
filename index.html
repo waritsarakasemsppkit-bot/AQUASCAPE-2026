@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AQUASCAPE 2026</title>
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Supabase -->
+   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="script.js"></script>
+</head>
+
+
+<body>
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+            AQUASCAPE <span>2026</span>
+        </div>
+
+        <button
+            class="edit-button"
+            onclick="openLogin()"
+        >
+            ✏️ แก้ไขข้อมูล
+        </button>
+
+    </header>
+
+
+    <!-- =================================
+         HERO
+    ================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="small-title">
+                AQUASCAPE 2026
+            </p>
+
+            <h1>
+                โลกใต้น้ำ<br>
+                ของเรา
+            </h1>
+
+            <p>
+                สำรวจแนวคิด เรื่องราว
+                และองค์ประกอบของตู้ปลาของเรา
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         CONCEPT
+    ================================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>01</span>
+            <h2>แนวคิด</h2>
+        </div>
+
+        <div class="content-box">
+
+            <p id="conceptText">
+                ยังไม่ได้เพิ่มข้อมูล
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         STORY
+    ================================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>02</span>
+            <h2>เรื่องราว</h2>
+        </div>
+
+        <div class="content-box">
+
+            <p id="storyText">
+                ยังไม่ได้เพิ่มข้อมูล
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCIENCE
+    ================================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>03</span>
+            <h2>วิทยาศาสตร์</h2>
+        </div>
+
+        <div class="content-box">
+
+            <p id="scienceText">
+                ยังไม่ได้เพิ่มข้อมูล
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         AQUARIUM
+    ================================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>04</span>
+            <h2>ตู้ปลาของเรา</h2>
+        </div>
+
+
+        <div class="tank-container">
+
+            <img
+                id="tankImage"
+                src=""
+                alt="รูปตู้ปลา"
+            >
+
+            <div
+                id="tankPlaceholder"
+                class="tank-placeholder"
+            >
+                🐠
+                <br>
+                ยังไม่ได้เพิ่มรูปตู้ปลา
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ITEMS
+    ================================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>05</span>
+            <h2>องค์ประกอบ</h2>
+        </div>
+
+
+        <div class="category-grid">
+
+            <button
+                class="category-card"
+                onclick="showItems('plants')"
+            >
+                <div>🌿</div>
+                <h3>พรรณไม้น้ำ</h3>
+                <p>ดูรายการ</p>
+            </button>
+
+
+            <button
+                class="category-card"
+                onclick="showItems('life')"
+            >
+                <div>🐠</div>
+                <h3>สิ่งมีชีวิต</h3>
+                <p>ดูรายการ</p>
+            </button>
+
+
+            <button
+                class="category-card"
+                onclick="showItems('hardscape')"
+            >
+                <div>🪨</div>
+                <h3>วัสดุและองค์ประกอบ</h3>
+                <p>ดูรายการ</p>
+            </button>
+
+
+            <button
+                class="category-card"
+                onclick="showItems('equipment')"
+            >
+                <div>⚙️</div>
+                <h3>อุปกรณ์</h3>
+                <p>ดูรายการ</p>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         TEAM
+    ================================== -->
+
+    <section class="section team-section">
+
+        <div class="section-title">
+            <span>06</span>
+            <h2>ผู้จัดทำ</h2>
+        </div>
+
+
+        <div class="content-box">
+
+            <h3 id="teamTitle">
+                ยังไม่ได้เพิ่มข้อมูล
+            </h3>
+
+            <p id="teamMembers">
+                ยังไม่ได้เพิ่มข้อมูล
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>ครูที่ปรึกษา</strong>
+            </p>
+
+            <p id="teacher">
+                ยังไม่ได้เพิ่มข้อมูล
+            </p>
+
+            <p>
+                <strong>โรงเรียน</strong>
+            </p>
+
+            <p id="school">
+                ยังไม่ได้เพิ่มข้อมูล
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         LOGIN MODAL
+    ================================== -->
+
+    <div
+        id="loginModal"
+        class="modal"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="close-button"
+                onclick="closeLogin()"
+            >
+                ×
+            </button>
+
+            <h2>
+                🔐 เข้าสู่ระบบแก้ไข
+            </h2>
+
+            <p>
+                กรุณาใส่รหัสผ่าน
+            </p>
+
+            <input
+                id="passwordInput"
+                type="password"
+                placeholder="รหัสผ่าน"
+            >
+
+            <p
+                id="loginError"
+                class="error"
+            ></p>
+
+            <button
+                class="main-button"
+                onclick="checkPassword()"
+            >
+                เข้าสู่ระบบ
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         ADMIN MODAL
+    ================================== -->
+
+    <div
+        id="adminModal"
+        class="modal"
+    >
+
+        <div class="admin-box">
+
+            <button
+                class="close-button"
+                onclick="closeAdmin()"
+            >
+                ×
+            </button>
+
+            <h2>
+                ✏️ แก้ไขข้อมูล AQUASCAPE
+            </h2>
+
+
+            <!-- ข้อมูลหลัก -->
+
+            <div class="form-group">
+
+                <label>
+                    ชื่อหัวข้อ
+                </label>
+
+                <input
+                    id="inputTitle"
+                    type="text"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    สมาชิก
+                </label>
+
+                <textarea
+                    id="inputMembers"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    ครูที่ปรึกษา
+                </label>
+
+                <input
+                    id="inputTeacher"
+                    type="text"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    โรงเรียน
+                </label>
+
+                <input
+                    id="inputSchool"
+                    type="text"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    แนวคิด
+                </label>
+
+                <textarea
+                    id="inputConcept"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    เรื่องราว
+                </label>
+
+                <textarea
+                    id="inputStory"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    วิทยาศาสตร์
+                </label>
+
+                <textarea
+                    id="inputScience"
+                ></textarea>
+
+            </div>
+
+
+            <!-- รูปตู้ปลา -->
+
+            <div class="form-group">
+
+                <label>
+                    รูปตู้ปลา
+                </label>
+
+                <input
+                    id="inputTankImage"
+                    type="file"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <!-- พรรณไม้น้ำ -->
+
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <h3>
+                        🌿 พรรณไม้น้ำ
+                    </h3>
+
+                    <button
+                        onclick="addItem('plants')"
+                    >
+                        + เพิ่ม
+                    </button>
+
+                </div>
+
+                <div id="plantsAdmin"></div>
+
+            </div>
+
+
+            <!-- สิ่งมีชีวิต -->
+
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <h3>
+                        🐠 สิ่งมีชีวิต
+                    </h3>
+
+                    <button
+                        onclick="addItem('life')"
+                    >
+                        + เพิ่ม
+                    </button>
+
+                </div>
+
+                <div id="lifeAdmin"></div>
+
+            </div>
+
+
+            <!-- Hardscape -->
+
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <h3>
+                        🪨 วัสดุและองค์ประกอบ
+                    </h3>
+
+                    <button
+                        onclick="addItem('hardscape')"
+                    >
+                        + เพิ่ม
+                    </button>
+
+                </div>
+
+                <div id="hardscapeAdmin"></div>
+
+            </div>
+
+
+            <!-- Equipment -->
+
+            <div class="admin-section">
+
+                <div class="admin-section-header">
+
+                    <h3>
+                        ⚙️ อุปกรณ์
+                    </h3>
+
+                    <button
+                        onclick="addItem('equipment')"
+                    >
+                        + เพิ่ม
+                    </button>
+
+                </div>
+
+                <div id="equipmentAdmin"></div>
+
+            </div>
+
+
+            <!-- บันทึก -->
+
+            <button
+                class="save-main-btn"
+                onclick="saveAll()"
+            >
+                💾 บันทึกข้อมูลทั้งหมด
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         ITEM MODAL
+    ================================== -->
+
+    <div
+        id="itemModal"
+        class="modal"
+    >
+
+        <div class="item-modal-box">
+
+            <button
+                class="close-button"
+                onclick="closeItemModal()"
+            >
+                ×
+            </button>
+
+            <div id="itemContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
